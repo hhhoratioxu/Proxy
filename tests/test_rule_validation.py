@@ -58,6 +58,21 @@ class NativeRules(unittest.TestCase):
         self.assertFalse(rules.matches(rule, {"network": "tcp", "source_port": 9000}))
         self.assertFalse(rules.matches(rule, {"network": "udp", "source_port": 8000}))
 
+    def test_face_time_port_range_native_match(self):
+        for client, rule_text in [("Loon", "AND,((PROTOCOL,UDP),(DEST-PORT,3478-3497),(IP-CIDR,17.0.0.0/8,no-resolve))"),
+                                  ("Surge", "AND,((PROTOCOL,UDP),(DEST-PORT,3478-3497),(IP-CIDR,17.0.0.0/8,no-resolve))"),
+                                  ("Clash", "AND,((NETWORK,udp),(DST-PORT,3478-3497),(IP-CIDR,17.0.0.0/8,no-resolve))")]:
+            rule = rules.parse_rule(rule_text, client)
+            for port in (3478, 3485, 3497):
+                self.assertTrue(rules.matches(rule, {"ip": "17.188.178.26", "network": "udp", "destination_port": port}))
+            for sample in ({"ip": "17.188.178.26", "network": "tcp", "destination_port": 3485},
+                           {"ip": "17.188.178.26", "network": "udp", "destination_port": 3498},
+                           {"ip": "192.0.2.42", "network": "udp", "destination_port": 3485}):
+                self.assertFalse(rules.matches(rule, sample))
+        for text in ("DEST-PORT,0", "DEST-PORT,65536", "DEST-PORT,3497-3478"):
+            with self.assertRaises(ValueError):
+                rules.parse_rule(text, "Surge")
+
     def test_malformed_logic_is_rejected(self):
         for text in ["AND,((PROTOCOL,UDP),(SRC-PORT,9000)",
                      "AND,((PROTOCOL,UDP))", "AND,(PROTOCOL,UDP)"]:
@@ -101,7 +116,7 @@ class NativeRules(unittest.TestCase):
 
     def test_existing_repository_and_service_regressions(self):
         report = rules.audit()
-        self.assertEqual(report["files"], 162)
+        self.assertEqual(report["files"], 168)
         self.assertGreater(report["fixture_assertions"], 400)
         self.assertEqual(report["problems"], [])
 

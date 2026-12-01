@@ -2747,5 +2747,161 @@
       "network": "udp"
     },
     "match": false
+  },
+  {
+    "name": "FaceTime web host",
+    "group": "FaceTime",
+    "sample": {
+      "host": "facetime.apple.com"
+    },
+    "match": true
+  },
+  {
+    "name": "FaceTime unrelated Apple host",
+    "group": "FaceTime",
+    "sample": {
+      "host": "www.apple.com"
+    },
+    "match": false
+  },
+  {
+    "name": "FaceTime lookalike host",
+    "group": "FaceTime",
+    "sample": {
+      "host": "facetime.apple.com.example.org"
+    },
+    "match": false
+  },
+  {
+    "name": "FaceTime observed Apple service UDP",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "17.188.178.26",
+      "network": "udp",
+      "destination_port": 3485,
+      "source_port": 16394
+    },
+    "match": true
+  },
+  {
+    "name": "FaceTime other Apple service NAT port",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 3478
+    },
+    "match": true,
+    "clients": [
+      "Loon",
+      "Surge",
+      "Clash"
+    ]
+  },
+  {
+    "name": "FaceTime range boundary",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 3497
+    },
+    "match": true,
+    "clients": [
+      "Loon",
+      "Surge",
+      "Clash"
+    ]
+  },
+  {
+    "name": "FaceTime media first range",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 16384
+    },
+    "match": true,
+    "clients": [
+      "Loon",
+      "Surge",
+      "Clash"
+    ]
+  },
+  {
+    "name": "FaceTime media second range",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 16402
+    },
+    "match": true,
+    "clients": [
+      "Loon",
+      "Surge",
+      "Clash"
+    ]
+  },
+  {
+    "name": "FaceTime Apple TCP",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "tcp",
+      "destination_port": 3485
+    },
+    "match": false,
+    "clients": [
+      "Loon",
+      "Surge",
+      "Clash"
+    ]
+  },
+  {
+    "name": "FaceTime Apple HTTPS",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "tcp",
+      "destination_port": 443
+    },
+    "match": false
+  },
+  {
+    "name": "FaceTime unrelated UDP",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "192.0.2.10",
+      "network": "udp",
+      "destination_port": 3485,
+      "source_port": 16394
+    },
+    "match": false
+  },
+  {
+    "name": "FaceTime outside port range",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 3498
+    },
+    "match": false
+  },
+  {
+    "name": "FaceTime compatibility does not expand /32",
+    "group": "FaceTime",
+    "sample": {
+      "ip": "17.188.178.27",
+      "network": "udp",
+      "destination_port": 3485
+    },
+    "match": false,
+    "clients": [
+      "Egern",
+      "QuantumultX",
+      "Shadowrocket"
+    ]
   }
 ]

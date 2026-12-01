@@ -1,0 +1,19 @@
+# NAME: FaceTime
+# AUTHOR: Horatio
+# FORMAT: Mihomo classical YAML
+# RULES: 4
+# VERSION: 1.0.0
+# UPDATED: 2026-12-01
+# SOURCE: https://support.apple.com/102036
+# SOURCE: https://support.apple.com/guide/security/seca331c55cd/web
+# SOURCE: https://developer.apple.com/documentation/livecommunicationkit/providing-captioning-for-a-facetime-call
+# USE: Assign DIRECT; place before Apple and general IP/proxy rules.
+# LIMIT: FaceTime does not publish a complete media endpoint inventory. No P2P guarantee.
+# UDP: Apple IPv4 range AND documented destination ports; not an app-exclusive signature.
+# No peer IP addresses, shared APNs/IDS domains or unrestricted UDP rules.
+
+payload:
+  - 'DOMAIN,facetime.apple.com'
+  - 'AND,((NETWORK,udp),(DST-PORT,3478-3497),(IP-CIDR,17.0.0.0/8,no-resolve))'
+  - 'AND,((NETWORK,udp),(DST-PORT,16384-16387),(IP-CIDR,17.0.0.0/8,no-resolve))'
+  - 'AND,((NETWORK,udp),(DST-PORT,16393-16402),(IP-CIDR,17.0.0.0/8,no-resolve))'

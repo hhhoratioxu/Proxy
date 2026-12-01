@@ -1,6 +1,8 @@
 # Shadowrocket
 
-**StarDesk（2026-11-26）：** [直接订阅 StarDesk.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Shadowrocket/rule/StarDesk.list) · [使用说明](../Docs/StarDesk-Routing.md)。建议 DIRECT；当前共 27 类，之前带日期的审核统计保留历史范围。
+**StarDesk（2026-11-26）：** [直接订阅 StarDesk.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Shadowrocket/rule/StarDesk.list) · [使用说明](../Docs/StarDesk-Routing.md)。建议 DIRECT；当时共 27 类，之前带日期的审核统计保留历史范围。
+
+**FaceTime（2026-12-01）：** [直接订阅 FaceTime.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Shadowrocket/rule/FaceTime.list) · [使用说明](../Docs/FaceTime-Routing.md)。2 条，建议 DIRECT，置于 Apple 之前；当前共 28 类，不能保证所有媒体流或 P2P。
 
 2026-11-13 分流复核：保留 **26 类、5,926 条**默认条件，规则、跨端差异与验证结果见[官方依据优化报告](../Docs/Official-Optimization-2026-11-13.md)。原有订阅地址及安装入口继续使用。
 

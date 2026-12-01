@@ -1,0 +1,16 @@
+# NAME: FaceTime
+# AUTHOR: Horatio
+# FORMAT: Shadowrocket remote RULE-SET
+# RULES: 2
+# VERSION: 1.0.0
+# UPDATED: 2026-12-01
+# SOURCE: https://support.apple.com/102036
+# SOURCE: https://support.apple.com/guide/security/seca331c55cd/web
+# SOURCE: https://developer.apple.com/documentation/livecommunicationkit/providing-captioning-for-a-facetime-call
+# USE: Assign DIRECT; place before Apple and general IP/proxy rules.
+# LIMIT: FaceTime does not publish a complete media endpoint inventory. No P2P guarantee.
+# COMPAT: exact observed Apple service IPv4, all protocols; may change or serve other Apple functions.
+# No peer IP addresses, shared APNs/IDS domains or unrestricted UDP rules.
+
+DOMAIN,facetime.apple.com
+IP-CIDR,17.188.178.26/32,no-resolve

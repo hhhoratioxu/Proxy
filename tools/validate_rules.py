@@ -17,7 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CLIENTS = {"Loon": ".lsr", "Surge": ".list", "Egern": ".yaml",
            "QuantumultX": ".list", "Shadowrocket": ".list", "Clash": ".yaml"}
-GROUPS = tuple("AI Adobe Apple Bilibili Disney GitHub Google HBOMAX Infuse LAN "
+GROUPS = tuple("AI Adobe Apple Bilibili Disney FaceTime GitHub Google HBOMAX Infuse LAN "
                "Meituan Meta Microsoft NTP Netflix Parsec ParsecP2P SiriAI Spotify StarDesk "
                "Telegram TikTok Twitter WeChat Weverse Wikimedia Xiaohongshu".split())
 EG_KEYS = {"domain_set": "DOMAIN", "domain_suffix_set": "DOMAIN-SUFFIX",
@@ -81,11 +81,11 @@ def split_top(text):
 def parse_rule(text, client):
     parts = split_top(text)
     kind = parts[0]
-    native = BASE_TYPES | {"AND", "SRC-PORT", "PROCESS-NAME", "PROTOCOL"}
+    native = BASE_TYPES | {"AND", "SRC-PORT", "DEST-PORT", "PROCESS-NAME", "PROTOCOL"}
     if client == "QuantumultX":
         native = (BASE_TYPES - {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR6"}) | set(QX_TYPES)
     elif client == "Clash":
-        native = (native - {"USER-AGENT", "PROTOCOL"}) | {"NETWORK"}
+        native = (native - {"USER-AGENT", "PROTOCOL", "DEST-PORT"}) | {"NETWORK", "DST-PORT"}
     elif client == "Shadowrocket":
         native = BASE_TYPES
     if kind not in native:
@@ -119,9 +119,13 @@ def parse_rule(text, client):
     elif kind in {"DOMAIN", "DOMAIN-SUFFIX"}:
         if not re.fullmatch(r"[a-z0-9_-]+(?:\.[a-z0-9_-]+)*", value):
             raise ValueError("invalid literal domain")
-    elif kind == "SRC-PORT":
-        if not value.isdecimal() or not 0 < int(value) < 65536:
-            raise ValueError("invalid source port")
+    elif kind in {"SRC-PORT", "DEST-PORT", "DST-PORT"}:
+        parts = value.split("-")
+        if len(parts) not in (1, 2) or any(not p.isdecimal() for p in parts):
+            raise ValueError("invalid port expression")
+        lo, hi = int(parts[0]), int(parts[-1])
+        if not 0 < lo <= hi < 65536:
+            raise ValueError("invalid port range")
     elif kind in {"NETWORK", "PROTOCOL"}:
         if value.lower() not in {"tcp", "udp"}:
             raise ValueError("unexpected network/protocol")
@@ -187,8 +191,12 @@ def matches(rule, sample):
         return bool(address and ipaddress.ip_address(address) in ipaddress.ip_network(value))
     if kind == "IP-ASN":
         return str(sample.get("asn", "")) == value
-    if kind == "SRC-PORT":
-        return str(sample.get("source_port", "")) == value
+    if kind in {"SRC-PORT", "DEST-PORT", "DST-PORT"}:
+        port = sample.get("source_port" if kind == "SRC-PORT" else "destination_port")
+        if port is None:
+            return False
+        bounds = value.split("-")
+        return int(bounds[0]) <= int(port) <= int(bounds[-1])
     if kind == "PROCESS-NAME":
         if sample.get("client") in {"Loon", "Surge"} and sample.get("platform") != "macos":
             return False
@@ -253,6 +261,18 @@ def audit(root=ROOT):
                 continue
             source = parsed["Loon", group]
             expected_rules = [r for r in source if client != "Clash" or r.kind != "USER-AGENT"]
+            if group == "FaceTime":
+                # Native logical rules on three clients; conservative observed-IP
+                # compatibility on the other three (not a complete endpoint list).
+                if client in {"Egern", "QuantumultX", "Shadowrocket"}:
+                    flags = () if client == "QuantumultX" else ("no-resolve",)
+                    expected_rules = [r for r in expected_rules if r.kind == "DOMAIN"]
+                    expected_rules.append(Rule("IP-CIDR", "17.188.178.26/32", flags))
+                elif client == "Clash":
+                    expected_rules = [replace(r, children=tuple(
+                        replace(c, kind="NETWORK", value=c.value.lower()) if c.kind == "PROTOCOL"
+                        else replace(c, kind="DST-PORT") if c.kind == "DEST-PORT" else c
+                        for c in r.children)) if r.kind == "AND" else r for r in expected_rules]
             if group == "StarDesk":
                 # Process rules are documented for Loon/Surge macOS and Mihomo.
                 # The other three native rule-set formats retain the domain only.
@@ -272,7 +292,7 @@ def audit(root=ROOT):
                 if parsed[client, group] != expected_rules:
                     problems.append(client + "/" + group + ": rule order or per-rule flags differ")
             if client == "Egern":
-                source_ip = [r for r in source if r.kind in IP_TYPES]
+                source_ip = [r for r in (expected_rules if group == "FaceTime" else source) if r.kind in IP_TYPES]
                 target_ip = [r for r in parsed[client, group] if r.kind in IP_TYPES]
                 expected_no_resolve = any(r.flags for r in source_ip)
                 if any(bool(r.flags) != expected_no_resolve for r in target_ip):

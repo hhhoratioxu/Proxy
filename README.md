@@ -19,6 +19,10 @@
 
 **2026-11-26：StarDesk 分流 1.1.0，共 27 类。** Loon/Surge 各 2 条，Clash 3 条，其余三端各 1 条。建议 DIRECT；支持进程匹配的桌面端补充 IP-only 流量，不能保证所有辅助进程或 NAT 穿透。[六端订阅与使用说明](./Docs/StarDesk-Routing.md)。
 
+## FaceTime 音视频通话
+
+**2026-12-01：FaceTime 1.0.0，六客户端独立规则，建议 DIRECT。** Surge/Loon/Mihomo 采用 Apple IPv4 + UDP 端口组合，其余客户端使用兼容域名/IP 入口，不能保证完整 P2P 覆盖。[六端订阅与使用说明](./Docs/FaceTime-Routing.md)。
+
 ## 客户端入口
 
 | 客户端 | 内容 |
@@ -86,6 +90,10 @@ AI routing reviewed on **2026-11-25**: all six clients have **951 AI conditions*
 ## StarDesk remote desktop
 
 **2026-11-26:** StarDesk routing 1.1.0 (27 categories total). Loon/Surge have two conditions each, Clash three, other clients one each. DIRECT is recommended; desktop process matching supplements domain coverage, but helper processes and NAT traversal remain unverified. [Subscriptions and guide](./Docs/StarDesk-Routing.md).
+
+## FaceTime audio and video calls
+
+**2026-12-01:** FaceTime 1.0.0, dedicated routing sets for all six clients. DIRECT recommended. Surge/Loon/Mihomo use Apple IPv4 and UDP port conjunctions; the other clients use conservative compatibility entries. [Subscriptions and limitations](./Docs/FaceTime-Routing.md).
 
 ## Client directories
 
