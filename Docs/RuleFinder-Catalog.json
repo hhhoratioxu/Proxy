@@ -1,9 +1,9 @@
 {
   "repository": "hhhoratioxu/Proxy",
   "branch": "main",
-  "commit": "e486d18fc10d1cf33119a17983895e35b99dc870",
-  "tree": "47dc4d1bde5afe6ff8d42fa9b707e40699288276",
-  "checkedAt": "2026-11-26T01:21:25.938Z",
+  "commit": "0496a812e142abc0bacfc0ac45e1a40d01f845d1",
+  "tree": "a49301c8d378d3e07b9807a652664983087a1e61",
+  "checkedAt": "2026-12-01T04:38:39.890Z",
   "files": [
     {
       "path": "Clash/rule/Adobe.yaml",
@@ -29,6 +29,11 @@
       "path": "Clash/rule/Disney.yaml",
       "sha": "2244b4dc301f221bc9f303caeaefb36d8d362b9f",
       "size": 9018
+    },
+    {
+      "path": "Clash/rule/FaceTime.yaml",
+      "sha": "d276a7555166289823de53e6238d195e8fd8ba40",
+      "size": 949
     },
     {
       "path": "Clash/rule/GitHub.yaml",
@@ -166,6 +171,11 @@
       "size": 5745
     },
     {
+      "path": "Egern/rule/FaceTime.yaml",
+      "sha": "dd0837b1be9c25d32e5125ebf338a037608c9393",
+      "size": 770
+    },
+    {
       "path": "Egern/rule/GitHub.yaml",
       "sha": "1ebb99903e3863f49c2c39916678ecd7309ef19a",
       "size": 2586
@@ -299,6 +309,11 @@
       "path": "Loon/rule/Disney.lsr",
       "sha": "ff13b410d66ae85bf9336802b5d34e03644fa9e4",
       "size": 7578
+    },
+    {
+      "path": "Loon/rule/FaceTime.lsr",
+      "sha": "4d82b0c73addd40ac9f18f0f0802ae8c62e7c80e",
+      "size": 917
     },
     {
       "path": "Loon/rule/GitHub.lsr",
@@ -436,6 +451,11 @@
       "size": 7091
     },
     {
+      "path": "QuantumultX/rule/FaceTime.list",
+      "sha": "845ed4eba226e438d6e04f068bc5d7faf6d6786b",
+      "size": 734
+    },
+    {
       "path": "QuantumultX/rule/GitHub.list",
       "sha": "4270b8bd035cd4fc74d5ba0d85d5383bfa4c5f68",
       "size": 2703
@@ -571,6 +591,11 @@
       "size": 7569
     },
     {
+      "path": "Shadowrocket/rule/FaceTime.list",
+      "sha": "786c95b86e8bdbe54013453466bdb814be786b1c",
+      "size": 749
+    },
+    {
       "path": "Shadowrocket/rule/GitHub.list",
       "sha": "43608480e1fe70c3ba2cc3be955a7f44f253ed87",
       "size": 2837
@@ -704,6 +729,11 @@
       "path": "Surge/rule/Disney.list",
       "sha": "df31218b851ffea19b6b3924419063a91db92593",
       "size": 7812
+    },
+    {
+      "path": "Surge/rule/FaceTime.list",
+      "sha": "f8067581488962e314fa2a89659a18dc1356d9fb",
+      "size": 922
     },
     {
       "path": "Surge/rule/GitHub.list",
