@@ -1,9 +1,9 @@
 {
   "repository": "hhhoratioxu/Proxy",
   "branch": "main",
-  "commit": "1d297d67f0d77b64a3f7c6eba3bba1862450fce4",
-  "tree": "eb18ee8e3ad1556f92e1a9381a780bee1ccb0673",
-  "checkedAt": "2026-12-04T02:09:43.937Z",
+  "commit": "34f79c169322f9f7cb0f8ebd778625a224cf2965",
+  "tree": "0fc230445d5e36e25c6852ab716063e2e5df28a4",
+  "checkedAt": "2026-12-04T02:33:08.677Z",
   "files": [
     {
       "path": "Clash/rule/Adobe.yaml",
@@ -712,8 +712,8 @@
     },
     {
       "path": "Surge/rule/AI.list",
-      "sha": "90535efa34976b28aa4412858b8ca2196c3bbe7d",
-      "size": 35825
+      "sha": "10d24ae5ecee13510d7753d9933418e5ccc139c9",
+      "size": 36336
     },
     {
       "path": "Surge/rule/Apple.list",
@@ -807,8 +807,8 @@
     },
     {
       "path": "Surge/rule/Spotify.list",
-      "sha": "6011bc1290859d80a7a58ada04a6bca1066ec07f",
-      "size": 1661
+      "sha": "bbfbc992d8119a007b8e023020c3e1dde375d08b",
+      "size": 2078
     },
     {
       "path": "Surge/rule/StarDesk.list",
@@ -816,9 +816,14 @@
       "size": 764
     },
     {
+      "path": "Surge/rule/Steam.list",
+      "sha": "4bdb2238fd3e1e31f718928149b2371d8473f212",
+      "size": 1088
+    },
+    {
       "path": "Surge/rule/Telegram.list",
-      "sha": "9927ee4c6262584de75c2273bf727d97f62f3d59",
-      "size": 2236
+      "sha": "d4b82228c5ce6fb694ba7ef7f4d1ddd731273f73",
+      "size": 2655
     },
     {
       "path": "Surge/rule/TikTok.list",
@@ -832,8 +837,8 @@
     },
     {
       "path": "Surge/rule/WeChat.list",
-      "sha": "bcc20748e7cf0b5dfe3b0992e639bd4c8723d919",
-      "size": 1687
+      "sha": "f0ea7ddb7f633131c7d1fc6068e042cc72ae8aff",
+      "size": 2102
     },
     {
       "path": "Surge/rule/Weverse.list",
