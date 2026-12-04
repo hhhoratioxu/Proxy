@@ -3213,8 +3213,8 @@
     ]
   },
   {
-    "name": "Surge Mac AI main process",
-    "group": "macos/AI",
+    "name": "Surge shared AI main process",
+    "group": "AI",
     "sample": {
       "process": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
       "platform": "macos"
@@ -3225,8 +3225,8 @@
     ]
   },
   {
-    "name": "Surge Mac AI bundle helper",
-    "group": "macos/AI",
+    "name": "Surge shared AI bundle helper",
+    "group": "AI",
     "sample": {
       "process": "/Applications/ChatGPT.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3237,8 +3237,8 @@
     ]
   },
   {
-    "name": "Surge Mac AI moved app basename",
-    "group": "macos/AI",
+    "name": "Surge shared AI moved app basename",
+    "group": "AI",
     "sample": {
       "process": "/Users/horatio/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
       "platform": "macos"
@@ -3249,8 +3249,8 @@
     ]
   },
   {
-    "name": "Surge Mac AI other app helper",
-    "group": "macos/AI",
+    "name": "Surge shared AI other app helper",
+    "group": "AI",
     "sample": {
       "process": "/Applications/Other.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3261,8 +3261,8 @@
     ]
   },
   {
-    "name": "Surge Mac AI sibling bundle",
-    "group": "macos/AI",
+    "name": "Surge shared AI sibling bundle",
+    "group": "AI",
     "sample": {
       "process": "/Applications/ChatGPT.app.backup/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3273,8 +3273,8 @@
     ]
   },
   {
-    "name": "Surge Mac AI case boundary",
-    "group": "macos/AI",
+    "name": "Surge shared AI case boundary",
+    "group": "AI",
     "sample": {
       "process": "/applications/chatgpt.app/Contents/MacOS/cHATgpt",
       "platform": "macos"
@@ -3285,8 +3285,8 @@
     ]
   },
   {
-    "name": "Surge Mac AI iOS process unavailable",
-    "group": "macos/AI",
+    "name": "Surge shared AI iOS process unavailable",
+    "group": "AI",
     "sample": {
       "process": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
       "platform": "ios"
@@ -3297,8 +3297,8 @@
     ]
   },
   {
-    "name": "Surge Mac AI unknown process",
-    "group": "macos/AI",
+    "name": "Surge shared AI unknown process",
+    "group": "AI",
     "sample": {
       "process": "",
       "platform": "macos"
@@ -3309,8 +3309,8 @@
     ]
   },
   {
-    "name": "Surge Mac Telegram main process",
-    "group": "macos/Telegram",
+    "name": "Surge shared Telegram main process",
+    "group": "Telegram",
     "sample": {
       "process": "/Applications/Telegram.app/Contents/MacOS/Telegram",
       "platform": "macos"
@@ -3321,8 +3321,8 @@
     ]
   },
   {
-    "name": "Surge Mac Telegram bundle helper",
-    "group": "macos/Telegram",
+    "name": "Surge shared Telegram bundle helper",
+    "group": "Telegram",
     "sample": {
       "process": "/Applications/Telegram.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3333,8 +3333,8 @@
     ]
   },
   {
-    "name": "Surge Mac Telegram moved app basename",
-    "group": "macos/Telegram",
+    "name": "Surge shared Telegram moved app basename",
+    "group": "Telegram",
     "sample": {
       "process": "/Users/horatio/Applications/Telegram.app/Contents/MacOS/Telegram",
       "platform": "macos"
@@ -3345,8 +3345,8 @@
     ]
   },
   {
-    "name": "Surge Mac Telegram other app helper",
-    "group": "macos/Telegram",
+    "name": "Surge shared Telegram other app helper",
+    "group": "Telegram",
     "sample": {
       "process": "/Applications/Other.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3357,8 +3357,8 @@
     ]
   },
   {
-    "name": "Surge Mac Telegram sibling bundle",
-    "group": "macos/Telegram",
+    "name": "Surge shared Telegram sibling bundle",
+    "group": "Telegram",
     "sample": {
       "process": "/Applications/Telegram.app.backup/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3369,8 +3369,8 @@
     ]
   },
   {
-    "name": "Surge Mac Telegram case boundary",
-    "group": "macos/Telegram",
+    "name": "Surge shared Telegram case boundary",
+    "group": "Telegram",
     "sample": {
       "process": "/applications/telegram.app/Contents/MacOS/tELEGRAM",
       "platform": "macos"
@@ -3381,8 +3381,8 @@
     ]
   },
   {
-    "name": "Surge Mac Telegram iOS process unavailable",
-    "group": "macos/Telegram",
+    "name": "Surge shared Telegram iOS process unavailable",
+    "group": "Telegram",
     "sample": {
       "process": "/Applications/Telegram.app/Contents/MacOS/Telegram",
       "platform": "ios"
@@ -3393,8 +3393,8 @@
     ]
   },
   {
-    "name": "Surge Mac Telegram unknown process",
-    "group": "macos/Telegram",
+    "name": "Surge shared Telegram unknown process",
+    "group": "Telegram",
     "sample": {
       "process": "",
       "platform": "macos"
@@ -3405,8 +3405,8 @@
     ]
   },
   {
-    "name": "Surge Mac Spotify main process",
-    "group": "macos/Spotify",
+    "name": "Surge shared Spotify main process",
+    "group": "Spotify",
     "sample": {
       "process": "/Applications/Spotify.app/Contents/MacOS/Spotify",
       "platform": "macos"
@@ -3417,8 +3417,8 @@
     ]
   },
   {
-    "name": "Surge Mac Spotify bundle helper",
-    "group": "macos/Spotify",
+    "name": "Surge shared Spotify bundle helper",
+    "group": "Spotify",
     "sample": {
       "process": "/Applications/Spotify.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3429,8 +3429,8 @@
     ]
   },
   {
-    "name": "Surge Mac Spotify moved app basename",
-    "group": "macos/Spotify",
+    "name": "Surge shared Spotify moved app basename",
+    "group": "Spotify",
     "sample": {
       "process": "/Users/horatio/Applications/Spotify.app/Contents/MacOS/Spotify",
       "platform": "macos"
@@ -3441,8 +3441,8 @@
     ]
   },
   {
-    "name": "Surge Mac Spotify other app helper",
-    "group": "macos/Spotify",
+    "name": "Surge shared Spotify other app helper",
+    "group": "Spotify",
     "sample": {
       "process": "/Applications/Other.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3453,8 +3453,8 @@
     ]
   },
   {
-    "name": "Surge Mac Spotify sibling bundle",
-    "group": "macos/Spotify",
+    "name": "Surge shared Spotify sibling bundle",
+    "group": "Spotify",
     "sample": {
       "process": "/Applications/Spotify.app.backup/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3465,8 +3465,8 @@
     ]
   },
   {
-    "name": "Surge Mac Spotify case boundary",
-    "group": "macos/Spotify",
+    "name": "Surge shared Spotify case boundary",
+    "group": "Spotify",
     "sample": {
       "process": "/applications/spotify.app/Contents/MacOS/sPOTIFY",
       "platform": "macos"
@@ -3477,8 +3477,8 @@
     ]
   },
   {
-    "name": "Surge Mac Spotify iOS process unavailable",
-    "group": "macos/Spotify",
+    "name": "Surge shared Spotify iOS process unavailable",
+    "group": "Spotify",
     "sample": {
       "process": "/Applications/Spotify.app/Contents/MacOS/Spotify",
       "platform": "ios"
@@ -3489,8 +3489,8 @@
     ]
   },
   {
-    "name": "Surge Mac Spotify unknown process",
-    "group": "macos/Spotify",
+    "name": "Surge shared Spotify unknown process",
+    "group": "Spotify",
     "sample": {
       "process": "",
       "platform": "macos"
@@ -3501,8 +3501,8 @@
     ]
   },
   {
-    "name": "Surge Mac WeChat main process",
-    "group": "macos/WeChat",
+    "name": "Surge shared WeChat main process",
+    "group": "WeChat",
     "sample": {
       "process": "/Applications/WeChat.app/Contents/MacOS/WeChat",
       "platform": "macos"
@@ -3513,8 +3513,8 @@
     ]
   },
   {
-    "name": "Surge Mac WeChat bundle helper",
-    "group": "macos/WeChat",
+    "name": "Surge shared WeChat bundle helper",
+    "group": "WeChat",
     "sample": {
       "process": "/Applications/WeChat.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3525,8 +3525,8 @@
     ]
   },
   {
-    "name": "Surge Mac WeChat moved app basename",
-    "group": "macos/WeChat",
+    "name": "Surge shared WeChat moved app basename",
+    "group": "WeChat",
     "sample": {
       "process": "/Users/horatio/Applications/WeChat.app/Contents/MacOS/WeChat",
       "platform": "macos"
@@ -3537,8 +3537,8 @@
     ]
   },
   {
-    "name": "Surge Mac WeChat other app helper",
-    "group": "macos/WeChat",
+    "name": "Surge shared WeChat other app helper",
+    "group": "WeChat",
     "sample": {
       "process": "/Applications/Other.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3549,8 +3549,8 @@
     ]
   },
   {
-    "name": "Surge Mac WeChat sibling bundle",
-    "group": "macos/WeChat",
+    "name": "Surge shared WeChat sibling bundle",
+    "group": "WeChat",
     "sample": {
       "process": "/Applications/WeChat.app.backup/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3561,8 +3561,8 @@
     ]
   },
   {
-    "name": "Surge Mac WeChat case boundary",
-    "group": "macos/WeChat",
+    "name": "Surge shared WeChat case boundary",
+    "group": "WeChat",
     "sample": {
       "process": "/applications/wechat.app/Contents/MacOS/wEcHAT",
       "platform": "macos"
@@ -3573,8 +3573,8 @@
     ]
   },
   {
-    "name": "Surge Mac WeChat iOS process unavailable",
-    "group": "macos/WeChat",
+    "name": "Surge shared WeChat iOS process unavailable",
+    "group": "WeChat",
     "sample": {
       "process": "/Applications/WeChat.app/Contents/MacOS/WeChat",
       "platform": "ios"
@@ -3585,8 +3585,8 @@
     ]
   },
   {
-    "name": "Surge Mac WeChat unknown process",
-    "group": "macos/WeChat",
+    "name": "Surge shared WeChat unknown process",
+    "group": "WeChat",
     "sample": {
       "process": "",
       "platform": "macos"
@@ -3597,8 +3597,8 @@
     ]
   },
   {
-    "name": "Surge Mac Steam main process",
-    "group": "macos/Steam",
+    "name": "Surge shared Steam main process",
+    "group": "Steam",
     "sample": {
       "process": "/Applications/Steam.app/Contents/MacOS/steam_osx",
       "platform": "macos"
@@ -3609,8 +3609,8 @@
     ]
   },
   {
-    "name": "Surge Mac Steam bundle helper",
-    "group": "macos/Steam",
+    "name": "Surge shared Steam bundle helper",
+    "group": "Steam",
     "sample": {
       "process": "/Applications/Steam.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3621,8 +3621,8 @@
     ]
   },
   {
-    "name": "Surge Mac Steam moved app basename",
-    "group": "macos/Steam",
+    "name": "Surge shared Steam moved app basename",
+    "group": "Steam",
     "sample": {
       "process": "/Users/horatio/Applications/Steam.app/Contents/MacOS/steam_osx",
       "platform": "macos"
@@ -3633,8 +3633,8 @@
     ]
   },
   {
-    "name": "Surge Mac Steam other app helper",
-    "group": "macos/Steam",
+    "name": "Surge shared Steam other app helper",
+    "group": "Steam",
     "sample": {
       "process": "/Applications/Other.app/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3645,8 +3645,8 @@
     ]
   },
   {
-    "name": "Surge Mac Steam sibling bundle",
-    "group": "macos/Steam",
+    "name": "Surge shared Steam sibling bundle",
+    "group": "Steam",
     "sample": {
       "process": "/Applications/Steam.app.backup/Contents/MacOS/Helper",
       "platform": "macos"
@@ -3657,8 +3657,8 @@
     ]
   },
   {
-    "name": "Surge Mac Steam case boundary",
-    "group": "macos/Steam",
+    "name": "Surge shared Steam case boundary",
+    "group": "Steam",
     "sample": {
       "process": "/applications/steam.app/Contents/MacOS/STEAM_OSX",
       "platform": "macos"
@@ -3669,8 +3669,8 @@
     ]
   },
   {
-    "name": "Surge Mac Steam iOS process unavailable",
-    "group": "macos/Steam",
+    "name": "Surge shared Steam iOS process unavailable",
+    "group": "Steam",
     "sample": {
       "process": "/Applications/Steam.app/Contents/MacOS/steam_osx",
       "platform": "ios"
@@ -3681,13 +3681,577 @@
     ]
   },
   {
-    "name": "Surge Mac Steam unknown process",
-    "group": "macos/Steam",
+    "name": "Surge shared Steam unknown process",
+    "group": "Steam",
     "sample": {
       "process": "",
       "platform": "macos"
     },
     "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steampowered.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "steampowered.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steampowered.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "steampowered.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steampowered.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steampowered.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steampowered.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steampowered.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary notsteampowered.com",
+    "group": "Steam",
+    "sample": {
+      "host": "notsteampowered.com",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary steampowered.com.attacker.invalid",
+    "group": "Steam",
+    "sample": {
+      "host": "steampowered.com.attacker.invalid",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamcommunity.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "steamcommunity.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamcommunity.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "steamcommunity.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamcommunity.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamcommunity.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamcommunity.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamcommunity.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary notsteamcommunity.com",
+    "group": "Steam",
+    "sample": {
+      "host": "notsteamcommunity.com",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary steamcommunity.com.attacker.invalid",
+    "group": "Steam",
+    "sample": {
+      "host": "steamcommunity.com.attacker.invalid",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamgames.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "steamgames.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamgames.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "steamgames.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamgames.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamgames.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamgames.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamgames.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary notsteamgames.com",
+    "group": "Steam",
+    "sample": {
+      "host": "notsteamgames.com",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary steamgames.com.attacker.invalid",
+    "group": "Steam",
+    "sample": {
+      "host": "steamgames.com.attacker.invalid",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamusercontent.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "steamusercontent.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamusercontent.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "steamusercontent.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamusercontent.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamusercontent.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamusercontent.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamusercontent.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary notsteamusercontent.com",
+    "group": "Steam",
+    "sample": {
+      "host": "notsteamusercontent.com",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary steamusercontent.com.attacker.invalid",
+    "group": "Steam",
+    "sample": {
+      "host": "steamusercontent.com.attacker.invalid",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamcontent.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "steamcontent.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamcontent.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "steamcontent.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamcontent.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamcontent.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamcontent.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamcontent.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary notsteamcontent.com",
+    "group": "Steam",
+    "sample": {
+      "host": "notsteamcontent.com",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary steamcontent.com.attacker.invalid",
+    "group": "Steam",
+    "sample": {
+      "host": "steamcontent.com.attacker.invalid",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamstatic.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "steamstatic.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain steamstatic.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "steamstatic.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamstatic.com ios",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamstatic.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam known domain cdn.steamstatic.com macos",
+    "group": "Steam",
+    "sample": {
+      "host": "cdn.steamstatic.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary notsteamstatic.com",
+    "group": "Steam",
+    "sample": {
+      "host": "notsteamstatic.com",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam boundary steamstatic.com.attacker.invalid",
+    "group": "Steam",
+    "sample": {
+      "host": "steamstatic.com.attacker.invalid",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam excludes shared provider akamaihd.net",
+    "group": "Steam",
+    "sample": {
+      "host": "akamaihd.net",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam excludes shared provider unrelated.akamaihd.net",
+    "group": "Steam",
+    "sample": {
+      "host": "unrelated.akamaihd.net",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Steam excludes shared provider example.com",
+    "group": "Steam",
+    "sample": {
+      "host": "example.com",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge shared AI domain ios",
+    "group": "AI",
+    "sample": {
+      "host": "api.openai.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge shared AI domain macos",
+    "group": "AI",
+    "sample": {
+      "host": "api.openai.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge shared Telegram domain ios",
+    "group": "Telegram",
+    "sample": {
+      "host": "api.telegram.org",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge shared Telegram domain macos",
+    "group": "Telegram",
+    "sample": {
+      "host": "api.telegram.org",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge shared Spotify domain ios",
+    "group": "Spotify",
+    "sample": {
+      "host": "api.spotify.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge shared Spotify domain macos",
+    "group": "Spotify",
+    "sample": {
+      "host": "api.spotify.com",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge shared WeChat domain ios",
+    "group": "WeChat",
+    "sample": {
+      "host": "weixin.qq.com",
+      "platform": "ios"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge shared WeChat domain macos",
+    "group": "WeChat",
+    "sample": {
+      "host": "weixin.qq.com",
+      "platform": "macos"
+    },
+    "match": true,
     "clients": [
       "Surge"
     ]

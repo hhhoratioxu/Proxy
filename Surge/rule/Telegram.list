@@ -1,6 +1,6 @@
 # FORMAT: Surge Remote Rule Set
-# UPDATED: 2026-10-16
-# RULES: 52
+# UPDATED: 2026-12-04
+# RULES: 54
 # PORTED FROM: https://raw.githubusercontent.com/hhhoratioxu/Proxy/73e99eb3e2c36920768328b65bbf60b8eed3281f/Loon/rule/Telegram.lsr
 # POLICY: Assign a policy when importing this URL as RULE-SET in Surge.
 # All source rule entries and their order are retained.
@@ -67,3 +67,11 @@ IP-CIDR,91.108.20.0/22,no-resolve
 IP-CIDR6,2001:b28:f23d::/48,no-resolve
 IP-CIDR6,2001:b28:f23c::/48,no-resolve
 IP-CIDR6,2a0a:f280::/32,no-resolve
+
+# Shared iOS/macOS subscription: iOS ignores these process conditions.
+# App bundle prefix matching requires Surge Mac 6.0+.
+# Process matches use this RULE-SET's policy and position, including non-service domains.
+# Put specific domain/download exceptions before this RULE-SET in the main profile.
+# SOURCE: https://manual.nssurge.com/rules/process.html
+PROCESS-NAME,/Applications/Telegram.app/
+PROCESS-NAME,Telegram

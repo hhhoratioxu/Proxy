@@ -1,6 +1,8 @@
 # AI 分流覆盖与订阅
 
-当前规则复核：**2026-11-25**，六端 AI 各 **951 条**、Meta 各 **574 条**。保留既有分类、订阅地址和策略；移除无边界动态关键词、缺少 AI 专属依据的平台范围与同组完整覆盖的冗余，当前不含 DOMAIN-KEYWORD / HOST-KEYWORD。详细依据与全库优先级见[官方优化报告](./Official-Optimization-2026-11-13.md)。
+域名规则复核：**2026-11-25**，六端 AI 各保留 **951 条域名条件**、Meta 各 **574 条条件**。**2026-12-04 Surge 共用修订：AI.list 合计 953 条，增加的 2 条为 ChatGPT Mac 进程条件；iOS 使用同一订阅并忽略进程条件，其余客户端 AI 仍为 951 条。** 保留既有分类、订阅地址和策略；移除无边界动态关键词、缺少 AI 专属依据的平台范围与同组完整覆盖的冗余，当前不含 DOMAIN-KEYWORD / HOST-KEYWORD。详细依据与全库优先级见[官方优化报告](./Official-Optimization-2026-11-13.md)。
+
+Surge Mac 的进程条件随 `AI.list` 在主配置中的位置参与匹配，可能先于后续服务域名列表决定出口；需要单独出口的域名应放在 AI 引用之前。下面的服务归类描述域名条件的归属，不能替代实际配置的首次命中顺序。两端共用方式见 [Surge 分流说明](../Surge/Docs/Routing-iOS-macOS.md)。
 
 下面的公共 main 地址保持不变；本次提交进入 main 后，在客户端更新远程规则即可获取当前规则。SiriAI 独立策略先于 AI，AI 先于一般 Google/Microsoft/GitHub/Meta 等集合。Meta Platforms 旗下所有已收录服务（Facebook、Instagram、WhatsApp、Messenger、Threads、Quest / Oculus、Meta AI、Muse、Llama）统一由 Meta 分流；AI 集合不再包含任何已核实的 Meta 服务域名，两个集合的字面域名匹配交集为零。`meta.com`、`meta.ai`、`muse.ai`、`metaaivm.com`、`llama.com`、`llamameta.net`、`metaaiusercontent.com` 等后缀由 Meta 覆盖。秘塔科技（`meta.law`、`metaso.cn`）、Ollama 和独立第三方模型/API 服务保留在 AI，Manus 恢复独立运营后亦保留。其他 AI 规则与策略顺序保持不变。原生导入、真实账号与设备流量仍需按客户端验收。
 

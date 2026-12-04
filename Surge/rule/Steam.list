@@ -1,0 +1,23 @@
+# NAME: Steam
+# AUTHOR: Horatio
+# FORMAT: Surge external RULE-SET (policy-less)
+# RULES: 8
+# VERSION: 1.0.0
+# UPDATED: 2026-12-04
+# SOURCE: https://help.steampowered.com/en/faqs/view/2EA8-4D75-DA21-31EB
+# PROCESS-SOURCE: https://manual.nssurge.com/rules/process.html
+# USE: Shared iOS/macOS subscription; assign the existing Game policy or your own policy.
+# COMPAT: iOS uses the domain rules and ignores PROCESS-NAME. App bundle mode requires Mac 6.0+.
+# POSITION: Mac process matches take effect at this RULE-SET's position; put download exceptions first.
+# SCOPE: Six dedicated service domains listed by Steam Support, plus the Mac Steam client.
+# LIMIT: No shared akamaihd.net suffix, broad ASN, generic UDP ports or every launched game.
+# LIMIT: External helpers and shared system daemons are not covered by the process conditions.
+
+DOMAIN-SUFFIX,steampowered.com
+DOMAIN-SUFFIX,steamcommunity.com
+DOMAIN-SUFFIX,steamgames.com
+DOMAIN-SUFFIX,steamusercontent.com
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN-SUFFIX,steamstatic.com
+PROCESS-NAME,/Applications/Steam.app/
+PROCESS-NAME,steam_osx

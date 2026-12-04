@@ -4,6 +4,9 @@
 # 将需要的规则并入现有 [Rule]；已有同 URL 条目请移动/修改，避免重复添加。
 # 保留你自己的更具体例外、阻断规则和最终 GEOIP / FINAL；按实际策略名称替换。
 # 除 DIRECT 外，下列名称都必须已存在于你的代理/策略组配置中。
+# 所有订阅供 iOS / Mac 共用：Mac 进程条件已并入同名列表，iOS 会忽略它们。
+# 特定下载/域名/游戏例外需放在对应应用 RULE-SET 前；进程条件随该列表位置生效。
+# 若添加过旧 Mac 独立引用，请移除；Steam 统一使用下方公共 Steam.list。
 # 使用说明：../Docs/Routing-iOS-macOS.md
 
 [Rule]
@@ -35,9 +38,10 @@ RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/HBO
 RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Weverse.list,Weverse,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Wikimedia.list,Wikimedia,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Infuse.list,Infuse,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Steam.list,Game,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Bilibili.list,Bilibili,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Meituan.list,Meituan,update-interval=86400
-# 微信保留独立策略选择；希望始终直连时，将这里和可选 Mac 引用的 WeChat 一并改为 DIRECT。
+# 微信保留策略选择；希望始终直连时，将这里的 WeChat 改为 DIRECT，两端共用。
 RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/WeChat.list,WeChat,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Xiaohongshu.list,Xiaohongshu,update-interval=86400
 
@@ -47,16 +51,7 @@ RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/App
 RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Adobe.list,Adobe,update-interval=86400
 RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Microsoft.list,Microsoft,update-interval=86400
 
-# 4. 可选 Mac 进程补充：全部默认关闭，按需移除行首的 "# "。
-# 需 Surge Mac 6.0+；平台条件写在主配置引用行，远程 .list 内不依赖条件标记。
-# 只补充前面服务规则未命中的本机请求；不识别网关下其他设备的 App。
-# Mac 接管 App 的原生 UDP 需启用 Enhanced Mode；进程名和安装路径以请求记录为准。
-# 若主配置还有其它服务/游戏规则，请把下面启用的行放在这些规则之后、GEOIP / FINAL 之前。
-# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/AI.list,AI,update-interval=86400 #!MACOS-ONLY
-# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Telegram.list,Telegram,update-interval=86400 #!MACOS-ONLY
-# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Spotify.list,Spotify,update-interval=86400 #!MACOS-ONLY
-# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/WeChat.list,WeChat,update-interval=86400 #!MACOS-ONLY
-# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Steam.list,Game,update-interval=86400 #!MACOS-ONLY
-
+# App 包前缀进程匹配需 Surge Mac 6.0+，只识别本机来源进程，不识别网关下其他设备的 App。
+# Mac 接管 App 原生 UDP 需启用 Enhanced Mode；进程名与安装路径以请求记录为准。
 # 此处继续保留原配置的国内 IP/GEOIP 等兜底及唯一启用的 FINAL。
 # 本片段不定义或修改它们，也不创建代理节点、策略组或 [General] 设置。

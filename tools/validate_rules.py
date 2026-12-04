@@ -22,9 +22,14 @@ GROUPS = tuple("AI Adobe Apple Bilibili Disney FaceTime GitHub Google HBOMAX Inf
                "Telegram TikTok Twitter WeChat Weverse Wikimedia Xiaohongshu".split())
 # Shared groups retain strict cross-client comparisons. Client-specific additions
 # are validated without requiring unrelated clients to publish the same files.
-CLIENT_EXTRA_GROUPS = {"Surge": ("AppleTransfer",)}
-CLIENT_PLATFORM_GROUPS = {
-    "Surge": {"macos": ("AI", "Telegram", "Spotify", "WeChat", "Steam")},
+CLIENT_EXTRA_GROUPS = {"Surge": ("AppleTransfer", "Steam")}
+# These exact Mac process conditions are appended to the shared service sets.
+# iOS ignores them; domain/IP rules remain identical to their shared source.
+SURGE_PROCESS_ADDITIONS = {
+    "AI": ("/Applications/ChatGPT.app/", "ChatGPT"),
+    "Telegram": ("/Applications/Telegram.app/", "Telegram"),
+    "Spotify": ("/Applications/Spotify.app/", "Spotify"),
+    "WeChat": ("/Applications/WeChat.app/", "WeChat"),
 }
 EG_KEYS = {"domain_set": "DOMAIN", "domain_suffix_set": "DOMAIN-SUFFIX",
            "domain_keyword_set": "DOMAIN-KEYWORD", "user_agent_set": "USER-AGENT",
@@ -239,6 +244,9 @@ def check_fixtures(cases, parsed):
             if client not in CLIENTS:
                 problems.append("unknown fixture client " + str(client) + ": " + case["name"])
                 continue
+            if client == "Surge" and case["group"].startswith("macos/"):
+                problems.append("retired Surge platform fixture group " + case["group"] + ": " + case["name"])
+                continue
             key = client, case["group"]
             if key not in parsed:
                 problems.append("missing fixture rule set " + client + "/" + case["group"] + ": " + case["name"])
@@ -256,7 +264,6 @@ def audit(root=ROOT):
     inventory = {}
     parsed = {}
     optional_inventory = {}
-    platform_inventory = {}
     resolution_differences = {}
 
     def register(path, client, group, target_inventory):
@@ -283,19 +290,11 @@ def audit(root=ROOT):
         expected = {name + extension for name in client_groups}
         if {p.name for p in files} != expected:
             problems.append(client + ": expected exactly the declared routing categories")
+        if client == "Surge" and (root / client / "rule/macos").exists():
+            problems.append("Surge: retired rule/macos directory must not be republished; use the shared service lists")
         for group in client_groups:
             path = root / client / "rule" / (group + extension)
             register(path, client, group, inventory)
-        for platform, platform_groups in CLIENT_PLATFORM_GROUPS.get(client, {}).items():
-            directory = root / client / "rule" / platform
-            expected_platform = {name + extension for name in platform_groups}
-            if {p.name for p in directory.glob("*")} != expected_platform:
-                problems.append(client + ": expected exactly the declared " + platform + " rule files")
-            for group in platform_groups:
-                path = directory / (group + extension)
-                rules = register(path, client, platform + "/" + group, platform_inventory)
-                if rules and any(rule.kind != "PROCESS-NAME" for rule in rules):
-                    problems.append(path.relative_to(root).as_posix() + ": expected process-only opt-in rules")
         optional = root / client / "rule/optional"
         if client in {"Loon", "Surge", "Clash"} and not optional.exists():
             problems.append(client + ": missing explicit opt-in Parsec port fallback")
@@ -338,6 +337,9 @@ def audit(root=ROOT):
                     expected_rules = [r for r in expected_rules if r.kind != "PROCESS-NAME"]
                 elif client == "Clash":
                     expected_rules.append(Rule("PROCESS-NAME", "StarDesk.exe"))
+            if client == "Surge":
+                expected_rules.extend(Rule("PROCESS-NAME", value)
+                                      for value in SURGE_PROCESS_ADDITIONS.get(group, ()))
             expected = {r.matcher() for r in expected_rules}
             if {r.matcher() for r in parsed[client, group]} != expected:
                 problems.append(client + "/" + group + ": match objects differ from Loon (after documented capability omissions)")
@@ -396,9 +398,6 @@ def audit(root=ROOT):
             "conditions": sum(v["rules"] for v in inventory.values()),
             "fixture_assertions": assertions, "problems": problems, "inventory": inventory,
             "optional_inventory": optional_inventory,
-            "platform_inventory": platform_inventory,
-            "platform_files": len(platform_inventory),
-            "platform_conditions": sum(v["rules"] for v in platform_inventory.values()),
             "egern_resolution_differences": resolution_differences,
             "remaining_keywords": remaining_keywords,
             "domain_conditions_covered_by_same_group_suffix": dict(sorted(redundant.items())),
@@ -415,7 +414,6 @@ def main():
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(f"{report['files']} files / {report['groups']} shared groups / {report['conditions']} conditions / "
-          f"{report['platform_files']} platform files / {report['platform_conditions']} platform conditions / "
           f"{report['fixture_assertions']} fixture assertions / {len(report['problems'])} problems")
     for problem in report["problems"][:30]:
         print("FAIL: " + problem)

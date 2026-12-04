@@ -3,9 +3,9 @@
 import importlib.util
 import json
 from pathlib import Path
-import re
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("validate_rules", ROOT / "tools/validate_rules.py")
@@ -65,13 +65,15 @@ class SurgeRules(unittest.TestCase):
             {"name": "misspelled client", "group": "AppleTransfer", "clients": ["Surgee"], "sample": {}, "match": False},
             {"name": "misspelled group", "group": "AppleTransfers", "clients": ["Surge"], "sample": {}, "match": False},
             {"name": "unpublished other client", "group": "AppleTransfer", "clients": ["Loon"], "sample": {}, "match": False},
+            {"name": "retired platform category", "group": "macos/AI", "clients": ["Surge"], "sample": {}, "match": False},
         ]
         assertions, problems = rules.check_fixtures(cases, parsed)
         self.assertEqual(assertions, 0)
-        self.assertEqual(len(problems), 3)
+        self.assertEqual(len(problems), 4)
         self.assertTrue(any("unknown fixture client Surgee" in problem for problem in problems))
         self.assertTrue(any("Surge/AppleTransfers" in problem for problem in problems))
         self.assertTrue(any("Loon/AppleTransfer" in problem for problem in problems))
+        self.assertTrue(any("retired Surge platform fixture group macos/AI" in problem for problem in problems))
 
     def test_apple_transfer_keeps_exact_facetime_subrules(self):
         transfer = rules.read_rules(ROOT / "Surge/rule/AppleTransfer.list", "Surge")
@@ -83,17 +85,52 @@ class SurgeRules(unittest.TestCase):
                             for rule in transfer for child in rule.children if child.kind in rules.IP_TYPES))
         self.assertFalse(any(rule.kind in rules.IP_TYPES for rule in transfer))
 
-    def test_macos_files_are_explicitly_declared_and_process_only(self):
-        expected = {"AI", "Telegram", "Spotify", "WeChat", "Steam"}
-        directory = ROOT / "Surge/rule/macos"
-        self.assertEqual({path.stem for path in directory.glob("*.list")}, expected)
-        for path in directory.glob("*.list"):
-            parsed = rules.read_rules(path, "Surge")
-            with self.subTest(path=path.name):
-                self.assertEqual(len(parsed), 2)
-                self.assertTrue(all(rule.kind == "PROCESS-NAME" for rule in parsed))
-                self.assertTrue(any(rule.value.startswith("/Applications/") and rule.value.endswith(".app/") for rule in parsed))
-                self.assertTrue(any("/" not in rule.value for rule in parsed))
+    def test_shared_lists_append_only_the_reviewed_process_conditions(self):
+        self.assertFalse((ROOT / "Surge/rule/macos").exists())
+        for group, additions in rules.SURGE_PROCESS_ADDITIONS.items():
+            parsed = rules.read_rules(ROOT / "Surge/rule" / (group + ".list"), "Surge")
+            original = rules.read_rules(ROOT / "Loon/rule" / (group + ".lsr"), "Loon")
+            with self.subTest(group=group):
+                self.assertEqual(parsed[:-2], original)
+                self.assertEqual(parsed[-2:], [rules.Rule("PROCESS-NAME", value) for value in additions])
+
+    def test_shared_rule_audit_still_rejects_other_matcher_changes(self):
+        original_read = rules.read_rules
+        target = ROOT / "Surge/rule/AI.list"
+        for mutation in (lambda values: values + [rules.Rule("PROCESS-NAME", "*")],
+                         lambda values: values[1:],
+                         lambda values: values[:-1]):
+            def changed_read(path, client):
+                values = original_read(path, client)
+                return mutation(values) if path == target else values
+            with self.subTest(mutation=mutation), patch.object(rules, "read_rules", side_effect=changed_read):
+                report = rules.audit()
+                self.assertTrue(any(problem.startswith("Surge/AI: match objects differ") for problem in report["problems"]))
+
+    def test_common_domains_match_on_both_platforms_while_processes_remain_mac_only(self):
+        examples = {
+            "AI": ("api.openai.com", "ChatGPT"),
+            "Telegram": ("api.telegram.org", "Telegram"),
+            "Spotify": ("api.spotify.com", "Spotify"),
+            "WeChat": ("weixin.qq.com", "WeChat"),
+            "Steam": ("store.steampowered.com", "steam_osx"),
+        }
+        for group, (host, process) in examples.items():
+            parsed = rules.read_rules(ROOT / "Surge/rule" / (group + ".list"), "Surge")
+            with self.subTest(group=group):
+                for platform in ("ios", "macos"):
+                    self.assertTrue(any(rules.matches(rule, {"client": "Surge", "platform": platform, "host": host}) for rule in parsed))
+                self.assertTrue(any(rules.matches(rule, {"client": "Surge", "platform": "macos", "process": process}) for rule in parsed))
+                self.assertFalse(any(rules.matches(rule, {"client": "Surge", "platform": "ios", "process": process}) for rule in parsed))
+
+    def test_steam_contains_only_reviewed_domains_and_two_process_rules(self):
+        parsed = rules.read_rules(ROOT / "Surge/rule/Steam.list", "Surge")
+        domains = ("steampowered.com", "steamcommunity.com", "steamgames.com",
+                   "steamusercontent.com", "steamcontent.com", "steamstatic.com")
+        expected = [rules.Rule("DOMAIN-SUFFIX", domain) for domain in domains]
+        expected.extend([rules.Rule("PROCESS-NAME", "/Applications/Steam.app/"),
+                         rules.Rule("PROCESS-NAME", "steam_osx")])
+        self.assertEqual(parsed, expected)
 
 
 class SurgeExampleOrder(unittest.TestCase):
@@ -111,24 +148,37 @@ class SurgeExampleOrder(unittest.TestCase):
         cls.parsed = {group: rules.read_rules(ROOT / "Surge/rule" / (group + ".list"), "Surge")
                       for group in cls.order}
 
-    def first_domain_group(self, host):
-        sample = {"host": host, "client": "Surge", "platform": "ios"}
+    def first_group(self, sample):
+        sample = {"client": "Surge", "platform": "ios", **sample}
         return next((group for group in self.order if any(rules.matches(rule, sample) for rule in self.parsed[group])), None)
+
+    def first_domain_group(self, host):
+        return self.first_group({"host": host})
 
     def test_priority_is_encoded_in_actual_reference_order(self):
         self.assertIn("[Rule]", self.text)
-        self.assertEqual(len(self.order), 28)
+        self.assertEqual(len(self.order), 29)
         self.assertEqual(len(set(self.order)), len(self.order))
         self.assertIn("AppleTransfer", self.order)
+        self.assertIn("Steam", self.order)
         self.assertNotIn("FaceTime", self.order)
         for before, after in (("SiriAI", "AI"), ("AI", "Google"), ("AI", "Apple"),
                               ("AI", "Microsoft"), ("AppleTransfer", "Apple"),
                               ("ParsecP2P", "Parsec"), ("GitHub", "Microsoft")):
             with self.subTest(before=before, after=after):
                 self.assertLess(self.order.index(before), self.order.index(after))
-        self.assertFalse(any(group.startswith("macos/") for group in self.order))
-        for group in ("AI", "Telegram", "Spotify", "WeChat", "Steam"):
-            self.assertRegex(self.text, r"(?m)^#\s*RULE-SET,[^\n]+/macos/" + group + r"\.list,[^\n]+#!MACOS-ONLY\s*$")
+        self.assertNotIn("/rule/macos/", self.text)
+        self.assertNotIn("#!MACOS-ONLY", self.text)
+        self.assertNotIn("#!IOS-ONLY", self.text)
+        self.assertRegex(self.text, r"(?m)^RULE-SET,[^\n]+/Steam\.list,Game(?:,|$)")
+
+    def test_process_conditions_take_effect_at_their_service_reference(self):
+        sample = {"host": "github.com", "process": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"}
+        self.assertEqual(self.first_group({**sample, "platform": "macos"}), "AI")
+        self.assertEqual(self.first_group({**sample, "platform": "ios"}), "GitHub")
+        # An earlier specific rule keeps priority even when the app is known.
+        self.assertEqual(self.first_group({**sample, "host": "localhost", "platform": "macos"}), "LAN")
+        self.assertEqual(self.first_group({"host": "api.openai.com", "process": "Telegram", "platform": "macos"}), "AI")
 
     def test_reviewed_domain_intersections_keep_expected_first_policy(self):
         catalog = json.loads((ROOT / "tools/reviewed-domain-overlaps.json").read_text())

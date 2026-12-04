@@ -116,11 +116,9 @@ class NativeRules(unittest.TestCase):
 
     def test_existing_repository_and_service_regressions(self):
         report = rules.audit()
-        self.assertEqual(report["files"], 169)
-        self.assertEqual(report["client_groups"]["Surge"], 29)
+        self.assertEqual(report["files"], 170)
+        self.assertEqual(report["client_groups"]["Surge"], 30)
         self.assertTrue(all(report["client_groups"][client] == 28 for client in rules.CLIENTS if client != "Surge"))
-        self.assertEqual(report["platform_files"], 5)
-        self.assertEqual(report["platform_conditions"], 10)
         self.assertGreater(report["fixture_assertions"], 400)
         self.assertEqual(report["problems"], [])
 

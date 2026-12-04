@@ -1,6 +1,6 @@
 # FORMAT: Surge Remote Rule Set
-# UPDATED: 2026-10-16
-# RULES: 30
+# UPDATED: 2026-12-04
+# RULES: 32
 # PORTED FROM: https://raw.githubusercontent.com/hhhoratioxu/Proxy/73e99eb3e2c36920768328b65bbf60b8eed3281f/Loon/rule/Spotify.lsr
 # POLICY: Assign a policy when importing this URL as RULE-SET in Surge.
 # All source rule entries and their order are retained.
@@ -45,3 +45,11 @@ DOMAIN-SUFFIX,spotifynewsroom.jp
 DOMAIN-SUFFIX,spotilocal.com
 DOMAIN-SUFFIX,tospotify.com
 USER-AGENT,Spotify*
+
+# Shared iOS/macOS subscription: iOS ignores these process conditions.
+# App bundle prefix matching requires Surge Mac 6.0+.
+# Process matches use this RULE-SET's policy and position, including non-service domains.
+# Put specific domain/download exceptions before this RULE-SET in the main profile.
+# SOURCE: https://manual.nssurge.com/rules/process.html
+PROCESS-NAME,/Applications/Spotify.app/
+PROCESS-NAME,Spotify

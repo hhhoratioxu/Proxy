@@ -1,6 +1,6 @@
 # Surge
 
-**iOS / Mac 官方文档复核（2026-12-04）：** 当前 **29 组公共订阅、5,934 条条件**；另有 **5 组可选 Mac 进程补充、10 条条件**。见 [iOS / Mac 分流说明](./Docs/Routing-iOS-macOS.md) 和 [共用规则顺序示例](./Profiles/Rules-iOS-macOS.dconf)。已有公共订阅地址继续使用；Mac 补充需要自行选择启用。
+**iOS / Mac 全部共用（2026-12-04）：** 当前 **30 组公共订阅、5,950 条条件**，两端使用同一套列表和引用。Mac 进程条件已并入对应服务列表，iOS 自动忽略这些条件。见 [iOS / Mac 分流说明](./Docs/Routing-iOS-macOS.md) 和 [共用规则顺序示例](./Profiles/Rules-iOS-macOS.dconf)。原有公共订阅地址继续使用，新增 Steam 共用订阅。
 
 **AppleTransfer：** [直接订阅 AppleTransfer.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/AppleTransfer.list)，共 9 条，包含 iCloud 内容、既有 App 下载主机与 FaceTime 条件。建议 DIRECT，放在 Apple 之前；共享内容端点不能保证只包含 Drive、照片或 App Store。
 
@@ -12,15 +12,15 @@
 
 [分流规则](./rule/) · [可导入插件](./script/) · [共用图标](../Icons/)
 
-**AI 当前 951 条。** [直接订阅 AI.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/AI.list) · [覆盖范围与使用说明](../Docs/AI-Routing.md) · [固定来源与授权](../Docs/AI-Sources.md)。原订阅地址继续使用，更新远程规则即可。
+**AI 当前 953 条。** [直接订阅 AI.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/AI.list) · [覆盖范围与使用说明](../Docs/AI-Routing.md) · [固定来源与授权](../Docs/AI-Sources.md)。含 ChatGPT Mac 进程条件；原订阅地址继续使用，更新远程规则即可。
 
 ## 分流规则订阅
 
-本目录现有 **29 组** Surge 原生 `RULE-SET` 分流规则，适合 iOS / Mac 共用。下表均为可直接订阅的原始地址；策略在 Surge 引用规则集时选择，规则文件内不写入节点或策略组名称。既有 StarDesk / ParsecP2P 的进程条件是 Mac 专用补充，不代表 iOS 能按 App 分流。
+本目录现有 **30 组** Surge 原生 `RULE-SET` 分流规则，全部供 iOS / Mac 共用。下表均为可直接订阅的原始地址；策略在 Surge 引用规则集时选择，规则文件内不写入节点或策略组名称。部分列表同时包含域名和 Mac 进程条件；iOS 按支持的域名、IP 等条件匹配，不提供按进程识别 App 的能力。
 
 | 分流规则 | 条目数 | 直接订阅地址 |
 | --- | ---: | --- |
-| AI | 951 | [AI.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/AI.list) |
+| AI | 953 | [AI.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/AI.list) |
 | Adobe | 142 | [Adobe.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Adobe.list) |
 | Apple | 1596 | [Apple.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Apple.list) |
 | iCloud 内容 / App 下载 / FaceTime | 9 | [AppleTransfer.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/AppleTransfer.list) |
@@ -41,11 +41,12 @@
 | Siri AI | 6 | [SiriAI.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/SiriAI.list) |
 | StarDesk | 2 | [StarDesk.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/StarDesk.list) |
 | FaceTime | 4 | [FaceTime.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/FaceTime.list) |
-| Spotify | 30 | [Spotify.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Spotify.list) |
-| Telegram | 52 | [Telegram.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Telegram.list) |
+| Spotify | 32 | [Spotify.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Spotify.list) |
+| Steam | 8 | [Steam.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Steam.list) |
+| Telegram | 54 | [Telegram.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Telegram.list) |
 | TikTok | 36 | [TikTok.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/TikTok.list) |
 | X / Twitter | 33 | [Twitter.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Twitter.list) |
-| 微信 | 32 | [WeChat.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/WeChat.list) |
+| 微信 | 34 | [WeChat.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/WeChat.list) |
 | Weverse | 14 | [Weverse.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Weverse.list) |
 | 维基 Wikimedia | 22 | [Wikimedia.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Wikimedia.list) |
 | 小红书 | 29 | [Xiaohongshu.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Xiaohongshu.list) |
@@ -64,32 +65,23 @@ RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/AI.
 
 所有现有 IP/ASN 条件已带 `no-resolve`，避免前置列表为尚未解析的域名主动触发 DNS。它仍能匹配 IP 字面量，不能理解为关闭 DNS；最终 `GEOIP,CN` 是否需要解析应按原配置决定。跨端 DNS 与协议边界见[开发与验证说明](../Docs/Development.md)。
 
-### Mac 可选应用进程补充
+### 同一份列表兼容两端
 
-下面 5 个列表独立于公共订阅，**不会自动启用**。它们匹配 Mac 上的可执行文件名以及 `/Applications/` 内对应 App 包中的可执行文件；建议放在服务域名规则之后、通用 GEOIP 和 FINAL 之前，为未被前面规则识别的应用请求补充分流。
+AI、Telegram、Spotify、WeChat 原订阅现已包含各自的 Mac 进程条件；新增的 Steam 列表包含 6 个 Valve 官方列出的服务域名及 2 条 Mac 进程条件。**两端直接引用同一个 URL，不需要平台标记或第二份 Mac 订阅。**示例将 Steam 绑定到已有的 `Game` 策略，将微信绑定到 `WeChat`；按你的实际策略名称修改，需要微信始终直连时将其改为 `DIRECT`。
 
-| 进程补充 | 条目数 | 建议绑定现有策略 | 订阅地址 |
-| --- | ---: | --- | --- |
-| ChatGPT 客户端 | 2 | AI | [macos/AI.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/AI.list) |
-| Telegram | 2 | Telegram | [macos/Telegram.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Telegram.list) |
-| Spotify | 2 | Spotify | [macos/Spotify.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Spotify.list) |
-| WeChat | 2 | WeChat 或 DIRECT | [macos/WeChat.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/WeChat.list) |
-| Steam 客户端 | 2 | Game | [macos/Steam.list](https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Steam.list) |
+进程条件会在对应应用 `RULE-SET` 所在的位置参与匹配。例如，Mac 上 Steam 客户端的连接可能在 Steam 列表处直接确定策略，后面的域名例外不会再生效。**特定下载、域名或游戏例外应放在对应应用列表之前。**它们不再是整份规则末尾统一执行的补充。
 
-例如，在已有 `[Rule]` 中选择启用 Telegram 补充：
+App 包前缀匹配需要 Surge Mac 6.0+；iOS 按官方行为忽略进程规则。Mac 进程规则不能识别经过网关的 iPhone App，也不保证覆盖包外 helper、共享后台服务或 Steam 启动的独立游戏。不同安装目录、Telegram 变体、名为 Weixin 的安装版本应以 Surge 请求详情里的实际进程路径为准。Mac 接管原生 UDP 等连接需要 Enhanced Mode。详见 [两端行为与兼容性](./Docs/Routing-iOS-macOS.md)。
 
-```ini
-RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Telegram.list,Telegram,update-interval=86400 #!MACOS-ONLY
-```
-
-`Telegram` 必须是已存在的策略名称。App 包前缀匹配需要 Surge Mac 6.0+；共用配置中的 `#!MACOS-ONLY` 简写需要 iOS 5.14.3+ / Mac 5.10.0+，标记放在主配置引用行。Mac 进程规则不能识别经过网关的 iPhone App，也不保证覆盖包外 helper、共享后台服务或 Steam 启动的独立游戏。不同安装目录、Telegram 变体、名为 Weixin 的安装版本应以 Surge 请求详情里的实际进程路径为准。详见 [Mac 进程范围与兼容性](./Docs/Routing-iOS-macOS.md)。
+若已添加上一轮的独立 Mac 引用，请移除它们；AI、Telegram、Spotify、WeChat 只保留上表原有公共订阅，Steam 改为上表的共用地址。旧 Mac 目录已退役。仅更新远程资源不会自动修改这些旧引用。
 
 ### 来源与验证范围
 
 - 最初补齐的 24 组规则来自仓库 `73e99eb3e2c36920768328b65bbf60b8eed3281f` 提交的 `Loon/rule/`，固定来源与作者说明继续保留。2026-11-13 已修正过宽匹配、历史重复及 DNS 选项，历史来源统计不代表当前内容；当前条数见表格，修改依据与范围见[优化报告](../Docs/Official-Optimization-2026-11-13.md)。
 - Parsec 控制连接代理与 P2P 两类继续保留；默认 P2P 列表使用 STUN，以及仅适用于 Surge Mac 的进程 UDP 条件。旧来源埠 9000 兼容方式移至[独立可选列表](./rule/optional/ParsecP2P-Port9000.list)，需要额外引用并绑定 DIRECT，不会自动启用。平台与版本要求见[Parsec 分流说明](../Clash/Docs/Parsec.md)。
 - Surge 使用原生 `DOMAIN`、`DOMAIN-SUFFIX`、`IP-CIDR`、`IP-CIDR6`、`IP-ASN` 和 `USER-AGENT`。User-Agent 规则需要 Surge 的 HTTP 引擎能读取对应请求头；保留规则不代表任意 HTTPS 流量都能命中。
-- 校验清单分别管理 28 个六端共同分类、Surge 专有 AppleTransfer 和 5 个可选 Mac 进程列表；未知分类的用例会报错。验证结果与限制见 [iOS / Mac 分流说明](./Docs/Routing-iOS-macOS.md)。尚未在你的实际 Surge 客户端完成导入及流量命中验收。
+- Steam 的 6 个域名来自 [Valve 官方网络要求](https://help.steampowered.com/en/faqs/view/2EA8-4D75-DA21-31EB)，未将共享 `akamaihd.net`、整个 Valve ASN 或通用端口写入此列表。Steam 客户端规则不保证识别所有游戏流量。
+- 验证范围包含共享列表、Surge 原生进程条件、AppleTransfer / FaceTime 关系和共用示例顺序；实际结果与限制见 [iOS / Mac 分流说明](./Docs/Routing-iOS-macOS.md)。尚未在你的实际 Surge 客户端完成导入及流量命中验收。
 
 格式依据：[Surge 规则集](https://manual.nssurge.com/rules/ruleset.html) · [IP 规则](https://manual.nssurge.com/rules/ip.html) · [HTTP 规则](https://manual.nssurge.com/rules/http.html)。
 

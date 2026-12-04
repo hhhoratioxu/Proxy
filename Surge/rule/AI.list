@@ -1,9 +1,9 @@
 # NAME: AI
 # AUTHOR: Horatio
 # FORMAT: Surge external RULE-SET (policy-less)
-# UPDATED: 2026-11-25
+# UPDATED: 2026-12-04
 # FORMAT-VERIFIED: 2026-10-28
-# RULES: 951
+# RULES: 953
 # SOURCE: existing Horatio rules + pinned MIT community sources + official service documentation.
 # SOURCE-REVISIONS: v2fly/domain-list-community@1b81d3cd3409; VPSDance/ai-proxy-rules@ecc2c57b3eef; Repcz/Tool@8e35d49e060b
 # SOURCES-AND-LICENSES: https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Docs/AI-Sources.md
@@ -11,7 +11,8 @@
 # Coverage includes mainland China and overseas AI services in ONE policy-less set.
 # Put specific per-service overrides before this set, then general Google/Microsoft/GitHub/Meta/Apple sets.
 # Original AI coverage is retained except for reviewed exclusions. Shared cloud roots, broad ASNs and generic telemetry are excluded.
-# ROUTING-EXCEPTION: All Meta Platforms service domains, including Muse, Meta AI and Llama, belong exclusively to Meta.
+# DOMAIN-CLASSIFICATION: Meta Platforms domain entries, including Muse, Meta AI and Llama, are kept in Meta, not AI.
+# Actual request policy also depends on main-profile order and the Mac process conditions below.
 # Domain data and static format verification do not establish service availability or device acceptance.
 #
 # The following MIT notice applies to adapted third-party source data.
@@ -991,3 +992,11 @@ DOMAIN-SUFFIX,voicemod.net
 DOMAIN-SUFFIX,wan.video
 DOMAIN-SUFFIX,wellsaid.io
 DOMAIN-SUFFIX,zhiwen.xfyun.cn
+
+# Shared iOS/macOS subscription: iOS ignores these process conditions.
+# App bundle prefix matching requires Surge Mac 6.0+.
+# Process matches use this RULE-SET's policy and position, including non-service domains.
+# Put specific domain/download exceptions before this RULE-SET in the main profile.
+# SOURCE: https://manual.nssurge.com/rules/process.html
+PROCESS-NAME,/Applications/ChatGPT.app/
+PROCESS-NAME,ChatGPT
