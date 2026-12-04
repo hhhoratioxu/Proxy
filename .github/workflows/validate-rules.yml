@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - '**/rule/**'
+      - 'Surge/Profiles/**'
       - '**/script/**'
       - 'tools/**'
       - 'tests/**'

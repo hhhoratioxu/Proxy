@@ -23,6 +23,8 @@
 
 **2026-12-01：FaceTime 1.0.0，六客户端独立规则，建议 DIRECT。** Surge/Loon/Mihomo 采用 Apple IPv4 + UDP 端口组合，其余客户端使用兼容域名/IP 入口，不能保证完整 P2P 覆盖。[六端订阅与使用说明](./Docs/FaceTime-Routing.md)。
 
+**2026-12-04：Surge iOS / Mac 分流复核。** 29 组公共列表、5,934 条条件，补齐 AppleTransfer 校验与订阅目录；新增 5 组可选 Mac 进程补充及共用规则顺序示例。[Surge 订阅与使用说明](./Surge/README.md) · [iOS / Mac 官方依据与验证范围](./Surge/Docs/Routing-iOS-macOS.md)。
+
 ## 客户端入口
 
 | 客户端 | 内容 |
@@ -94,6 +96,8 @@ AI routing reviewed on **2026-11-25**: all six clients have **951 AI conditions*
 ## FaceTime audio and video calls
 
 **2026-12-01:** FaceTime 1.0.0, dedicated routing sets for all six clients. DIRECT recommended. Surge/Loon/Mihomo use Apple IPv4 and UDP port conjunctions; the other clients use conservative compatibility entries. [Subscriptions and limitations](./Docs/FaceTime-Routing.md).
+
+**2026-12-04:** Surge iOS / Mac routing review: 29 shared lists with 5,934 conditions, complete AppleTransfer validation, five optional Mac process supplements and a shared rule-order example. [Surge subscriptions](./Surge/README.md) · [Official references and validation scope](./Surge/Docs/Routing-iOS-macOS.md).
 
 ## Client directories
 

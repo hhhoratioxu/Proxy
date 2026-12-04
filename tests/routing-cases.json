@@ -2903,5 +2903,793 @@
       "QuantumultX",
       "Shadowrocket"
     ]
+  },
+  {
+    "name": "AppleTransfer known endpoint icloud-content.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "icloud-content.com"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer known endpoint p123-content.icloud-content.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "p123-content.icloud-content.com"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer known endpoint iosapps.itunes.apple.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "iosapps.itunes.apple.com"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer known endpoint osxapps.itunes.apple.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "osxapps.itunes.apple.com"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer known endpoint iosapps.itunes.g.aaplimg.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "iosapps.itunes.g.aaplimg.com"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer known endpoint osxapps.itunes.g.aaplimg.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "osxapps.itunes.g.aaplimg.com"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer known endpoint facetime.apple.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "facetime.apple.com"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes www.icloud.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "www.icloud.com"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes setup.icloud.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "setup.icloud.com"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes apple.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "apple.com"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes www.itunes.apple.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "www.itunes.apple.com"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes noticloud-content.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "noticloud-content.com"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes icloud-content.com.attacker.invalid",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "icloud-content.com.attacker.invalid"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes unrelated.iosapps.itunes.apple.com",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "unrelated.iosapps.itunes.apple.com"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes icloud-content.com.cn",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "icloud-content.com.cn"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer FaceTime port 3478",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 3478
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer FaceTime port 3497",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 3497
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer FaceTime port 16384",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 16384
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer FaceTime port 16387",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 16387
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer FaceTime port 16393",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 16393
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer FaceTime port 16402",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 16402
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes foreign IP",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "192.0.2.4",
+      "network": "udp",
+      "destination_port": 3485
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes TCP",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "tcp",
+      "destination_port": 3485
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes other UDP",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 443
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes outside FaceTime port",
+    "group": "AppleTransfer",
+    "sample": {
+      "ip": "17.1.2.3",
+      "network": "udp",
+      "destination_port": 3498
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "AppleTransfer excludes unresolved other domain",
+    "group": "AppleTransfer",
+    "sample": {
+      "host": "unrelated.invalid",
+      "network": "udp",
+      "destination_port": 3485
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac AI main process",
+    "group": "macos/AI",
+    "sample": {
+      "process": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac AI bundle helper",
+    "group": "macos/AI",
+    "sample": {
+      "process": "/Applications/ChatGPT.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac AI moved app basename",
+    "group": "macos/AI",
+    "sample": {
+      "process": "/Users/horatio/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac AI other app helper",
+    "group": "macos/AI",
+    "sample": {
+      "process": "/Applications/Other.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac AI sibling bundle",
+    "group": "macos/AI",
+    "sample": {
+      "process": "/Applications/ChatGPT.app.backup/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac AI case boundary",
+    "group": "macos/AI",
+    "sample": {
+      "process": "/applications/chatgpt.app/Contents/MacOS/cHATgpt",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac AI iOS process unavailable",
+    "group": "macos/AI",
+    "sample": {
+      "process": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac AI unknown process",
+    "group": "macos/AI",
+    "sample": {
+      "process": "",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Telegram main process",
+    "group": "macos/Telegram",
+    "sample": {
+      "process": "/Applications/Telegram.app/Contents/MacOS/Telegram",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Telegram bundle helper",
+    "group": "macos/Telegram",
+    "sample": {
+      "process": "/Applications/Telegram.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Telegram moved app basename",
+    "group": "macos/Telegram",
+    "sample": {
+      "process": "/Users/horatio/Applications/Telegram.app/Contents/MacOS/Telegram",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Telegram other app helper",
+    "group": "macos/Telegram",
+    "sample": {
+      "process": "/Applications/Other.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Telegram sibling bundle",
+    "group": "macos/Telegram",
+    "sample": {
+      "process": "/Applications/Telegram.app.backup/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Telegram case boundary",
+    "group": "macos/Telegram",
+    "sample": {
+      "process": "/applications/telegram.app/Contents/MacOS/tELEGRAM",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Telegram iOS process unavailable",
+    "group": "macos/Telegram",
+    "sample": {
+      "process": "/Applications/Telegram.app/Contents/MacOS/Telegram",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Telegram unknown process",
+    "group": "macos/Telegram",
+    "sample": {
+      "process": "",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Spotify main process",
+    "group": "macos/Spotify",
+    "sample": {
+      "process": "/Applications/Spotify.app/Contents/MacOS/Spotify",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Spotify bundle helper",
+    "group": "macos/Spotify",
+    "sample": {
+      "process": "/Applications/Spotify.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Spotify moved app basename",
+    "group": "macos/Spotify",
+    "sample": {
+      "process": "/Users/horatio/Applications/Spotify.app/Contents/MacOS/Spotify",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Spotify other app helper",
+    "group": "macos/Spotify",
+    "sample": {
+      "process": "/Applications/Other.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Spotify sibling bundle",
+    "group": "macos/Spotify",
+    "sample": {
+      "process": "/Applications/Spotify.app.backup/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Spotify case boundary",
+    "group": "macos/Spotify",
+    "sample": {
+      "process": "/applications/spotify.app/Contents/MacOS/sPOTIFY",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Spotify iOS process unavailable",
+    "group": "macos/Spotify",
+    "sample": {
+      "process": "/Applications/Spotify.app/Contents/MacOS/Spotify",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Spotify unknown process",
+    "group": "macos/Spotify",
+    "sample": {
+      "process": "",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac WeChat main process",
+    "group": "macos/WeChat",
+    "sample": {
+      "process": "/Applications/WeChat.app/Contents/MacOS/WeChat",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac WeChat bundle helper",
+    "group": "macos/WeChat",
+    "sample": {
+      "process": "/Applications/WeChat.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac WeChat moved app basename",
+    "group": "macos/WeChat",
+    "sample": {
+      "process": "/Users/horatio/Applications/WeChat.app/Contents/MacOS/WeChat",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac WeChat other app helper",
+    "group": "macos/WeChat",
+    "sample": {
+      "process": "/Applications/Other.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac WeChat sibling bundle",
+    "group": "macos/WeChat",
+    "sample": {
+      "process": "/Applications/WeChat.app.backup/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac WeChat case boundary",
+    "group": "macos/WeChat",
+    "sample": {
+      "process": "/applications/wechat.app/Contents/MacOS/wEcHAT",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac WeChat iOS process unavailable",
+    "group": "macos/WeChat",
+    "sample": {
+      "process": "/Applications/WeChat.app/Contents/MacOS/WeChat",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac WeChat unknown process",
+    "group": "macos/WeChat",
+    "sample": {
+      "process": "",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Steam main process",
+    "group": "macos/Steam",
+    "sample": {
+      "process": "/Applications/Steam.app/Contents/MacOS/steam_osx",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Steam bundle helper",
+    "group": "macos/Steam",
+    "sample": {
+      "process": "/Applications/Steam.app/Contents/Frameworks/Helper.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Steam moved app basename",
+    "group": "macos/Steam",
+    "sample": {
+      "process": "/Users/horatio/Applications/Steam.app/Contents/MacOS/steam_osx",
+      "platform": "macos"
+    },
+    "match": true,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Steam other app helper",
+    "group": "macos/Steam",
+    "sample": {
+      "process": "/Applications/Other.app/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Steam sibling bundle",
+    "group": "macos/Steam",
+    "sample": {
+      "process": "/Applications/Steam.app.backup/Contents/MacOS/Helper",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Steam case boundary",
+    "group": "macos/Steam",
+    "sample": {
+      "process": "/applications/steam.app/Contents/MacOS/STEAM_OSX",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Steam iOS process unavailable",
+    "group": "macos/Steam",
+    "sample": {
+      "process": "/Applications/Steam.app/Contents/MacOS/steam_osx",
+      "platform": "ios"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
+  },
+  {
+    "name": "Surge Mac Steam unknown process",
+    "group": "macos/Steam",
+    "sample": {
+      "process": "",
+      "platform": "macos"
+    },
+    "match": false,
+    "clients": [
+      "Surge"
+    ]
   }
 ]

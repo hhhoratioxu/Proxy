@@ -1,0 +1,62 @@
+# Surge iOS / macOS 共用 [Rule] 顺序示例
+# 核对日期：2026-12-04
+# 这是规则片段，不是完整配置，不能直接替换当前配置或作为完整订阅导入。
+# 将需要的规则并入现有 [Rule]；已有同 URL 条目请移动/修改，避免重复添加。
+# 保留你自己的更具体例外、阻断规则和最终 GEOIP / FINAL；按实际策略名称替换。
+# 除 DIRECT 外，下列名称都必须已存在于你的代理/策略组配置中。
+# 使用说明：../Docs/Routing-iOS-macOS.md
+
+[Rule]
+# 1. 局域网、直连服务及 Apple 传输例外。
+# 现有列表中的 IP 条件已带 no-resolve；不要照搬到最终 GEOIP 兜底。
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/LAN.list,DIRECT,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/ParsecP2P.list,DIRECT,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/StarDesk.list,DIRECT,update-interval=86400
+# 只需要 FaceTime，或希望为 FaceTime 指定不同策略时，可启用下面这一行。
+# 若两者策略相同，则不必重复启用；仅需 FaceTime 时可同时移除 AppleTransfer 引用。
+# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/FaceTime.list,DIRECT,update-interval=86400
+# AppleTransfer 合并 iCloud 内容、既有精确 App 下载主机及全部 FaceTime.list 条件。
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/AppleTransfer.list,DIRECT,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/NTP.list,DIRECT,update-interval=86400
+
+# 2. 专用服务优先于一般平台；SiriAI 必须先于 AI。
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/SiriAI.list,SiriAI,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/AI.list,AI,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Parsec.list,Parsec,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Meta.list,Meta,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/GitHub.list,GitHub,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Telegram.list,Telegram,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/TikTok.list,TikTok,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Twitter.list,Twitter,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Spotify.list,Spotify,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Netflix.list,Netflix,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Disney.list,Disney,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/HBOMAX.list,HBOMAX,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Weverse.list,Weverse,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Wikimedia.list,Wikimedia,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Infuse.list,Infuse,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Bilibili.list,Bilibili,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Meituan.list,Meituan,update-interval=86400
+# 微信保留独立策略选择；希望始终直连时，将这里和可选 Mac 引用的 WeChat 一并改为 DIRECT。
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/WeChat.list,WeChat,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Xiaohongshu.list,Xiaohongshu,update-interval=86400
+
+# 3. 一般平台。GitHub 已位于 Microsoft 前；Apple / Disney 的具名 Adobe 租户优先于 Adobe。
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Google.list,Google,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Apple.list,Apple,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Adobe.list,Adobe,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/Microsoft.list,Microsoft,update-interval=86400
+
+# 4. 可选 Mac 进程补充：全部默认关闭，按需移除行首的 "# "。
+# 需 Surge Mac 6.0+；平台条件写在主配置引用行，远程 .list 内不依赖条件标记。
+# 只补充前面服务规则未命中的本机请求；不识别网关下其他设备的 App。
+# Mac 接管 App 的原生 UDP 需启用 Enhanced Mode；进程名和安装路径以请求记录为准。
+# 若主配置还有其它服务/游戏规则，请把下面启用的行放在这些规则之后、GEOIP / FINAL 之前。
+# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/AI.list,AI,update-interval=86400 #!MACOS-ONLY
+# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Telegram.list,Telegram,update-interval=86400 #!MACOS-ONLY
+# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Spotify.list,Spotify,update-interval=86400 #!MACOS-ONLY
+# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/WeChat.list,WeChat,update-interval=86400 #!MACOS-ONLY
+# RULE-SET,https://raw.githubusercontent.com/hhhoratioxu/Proxy/main/Surge/rule/macos/Steam.list,Game,update-interval=86400 #!MACOS-ONLY
+
+# 此处继续保留原配置的国内 IP/GEOIP 等兜底及唯一启用的 FINAL。
+# 本片段不定义或修改它们，也不创建代理节点、策略组或 [General] 设置。

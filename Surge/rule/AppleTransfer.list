@@ -1,17 +1,24 @@
 # NAME: AppleTransfer
 # AUTHOR: Horatio
-# VERSION: 1.0.0
-# UPDATED: 2026-12-03
+# VERSION: 1.0.1
+# UPDATED: 2026-12-04
 # FORMAT: Surge remote RULE-SET
 # RULES: 9
 # USE: Assign DIRECT; place before Apple and general IP/proxy rules.
+# SOURCE: https://support.apple.com/101555 (iCloud content service scope)
+# SOURCE: https://support.apple.com/102036 (FaceTime ports)
+# SOURCE: https://manual.nssurge.com/rules/logical.html (Surge AND syntax)
+# DOC: https://github.com/hhhoratioxu/Proxy/blob/main/Surge/Docs/Routing-iOS-macOS.md
+# SCOPE: iCloud content traffic, existing exact app-download hosts and FaceTime.
 # LIMIT: Shared CDN endpoints and FaceTime port rules are not app-exclusive.
 # LIMIT: Coverage of every transfer endpoint and FaceTime P2P is not guaranteed.
+# FaceTime.list is already included here. Put it first only to assign a different policy.
 
-# iCloud Drive & iCloud Photos
+# iCloud content, including Drive and Photos; not exclusive to those two services.
 DOMAIN-SUFFIX,icloud-content.com
 
-# App Store Download & Update
+# Existing exact app-download hosts; not an official exhaustive download inventory.
+# Keep these exact: matching all of itunes.apple.com/aaplimg.com would be broader.
 DOMAIN,iosapps.itunes.apple.com
 DOMAIN,osxapps.itunes.apple.com
 DOMAIN,iosapps.itunes.g.aaplimg.com

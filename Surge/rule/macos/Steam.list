@@ -1,0 +1,15 @@
+# NAME: Steam process fallback (optional, Mac)
+# AUTHOR: Horatio
+# FORMAT: Surge external RULE-SET (policy-less)
+# RULES: 2
+# VERSION: 1.0.0
+# UPDATED: 2026-12-04
+# SOURCE: https://manual.nssurge.com/rules/process.html
+# REQUIRES: Surge Mac 6.0+ for app bundle prefix matching.
+# USE: Optional; assign your Game policy after service-domain rules, before GEOIP/FINAL.
+# COMPAT: Put #!MACOS-ONLY on the main profile RULE-SET line; iOS ignores process rules.
+# LIMIT: Steam bundle and steam_osx only; separately launched games are not covered.
+# LIMIT: External helpers and shared system daemons are not attributed by these rules.
+
+PROCESS-NAME,/Applications/Steam.app/
+PROCESS-NAME,steam_osx

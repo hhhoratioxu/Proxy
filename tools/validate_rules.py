@@ -20,6 +20,12 @@ CLIENTS = {"Loon": ".lsr", "Surge": ".list", "Egern": ".yaml",
 GROUPS = tuple("AI Adobe Apple Bilibili Disney FaceTime GitHub Google HBOMAX Infuse LAN "
                "Meituan Meta Microsoft NTP Netflix Parsec ParsecP2P SiriAI Spotify StarDesk "
                "Telegram TikTok Twitter WeChat Weverse Wikimedia Xiaohongshu".split())
+# Shared groups retain strict cross-client comparisons. Client-specific additions
+# are validated without requiring unrelated clients to publish the same files.
+CLIENT_EXTRA_GROUPS = {"Surge": ("AppleTransfer",)}
+CLIENT_PLATFORM_GROUPS = {
+    "Surge": {"macos": ("AI", "Telegram", "Spotify", "WeChat", "Steam")},
+}
 EG_KEYS = {"domain_set": "DOMAIN", "domain_suffix_set": "DOMAIN-SUFFIX",
            "domain_keyword_set": "DOMAIN-KEYWORD", "user_agent_set": "USER-AGENT",
            "ip_cidr_set": "IP-CIDR", "ip_cidr6_set": "IP-CIDR6", "asn_set": "IP-ASN"}
@@ -200,6 +206,17 @@ def matches(rule, sample):
     if kind == "PROCESS-NAME":
         if sample.get("client") in {"Loon", "Surge"} and sample.get("platform") != "macos":
             return False
+        if sample.get("client") == "Surge":
+            process = sample.get("process", "")
+            if not process:
+                return False
+            if value.startswith("/") and value.endswith("/"):
+                # App-bundle mode is a literal executable-path prefix.
+                return process.startswith(value)
+            candidate = process if value.startswith("/") else process.rsplit("/", 1)[-1]
+            # Surge documents * and ? wildcards, not fnmatch's [character sets].
+            pattern = re.escape(value).replace(r"\*", ".*").replace(r"\?", ".")
+            return re.fullmatch(pattern, candidate) is not None
         if sample.get("client") == "Loon" and not value.startswith("/"):
             return sample.get("process", "").lower() == value.lower()
         return sample.get("process") == value
@@ -210,34 +227,75 @@ def matches(rule, sample):
     raise ValueError("fixture model cannot evaluate " + kind)
 
 
+def check_fixtures(cases, parsed):
+    """Evaluate declared fixtures; a misspelled target must not silently pass."""
+    assertions, problems = 0, []
+    for case in cases:
+        clients = case.get("clients", tuple(CLIENTS))
+        if not isinstance(clients, (list, tuple)) or not clients:
+            problems.append("fixture has no valid client list: " + case["name"])
+            continue
+        for client in clients:
+            if client not in CLIENTS:
+                problems.append("unknown fixture client " + str(client) + ": " + case["name"])
+                continue
+            key = client, case["group"]
+            if key not in parsed:
+                problems.append("missing fixture rule set " + client + "/" + case["group"] + ": " + case["name"])
+                continue
+            sample = dict(case["sample"], client=client)
+            actual = any(matches(rule, sample) for rule in parsed[key])
+            assertions += 1
+            if actual != case["match"]:
+                problems.append(client + ": fixture failed: " + case["name"])
+    return assertions, problems
+
+
 def audit(root=ROOT):
     problems = []
     inventory = {}
     parsed = {}
     optional_inventory = {}
+    platform_inventory = {}
     resolution_differences = {}
+
+    def register(path, client, group, target_inventory):
+        label = path.relative_to(root).as_posix()
+        try:
+            rules = read_rules(path, client)
+        except (ValueError, TypeError, OSError, yaml.YAMLError) as error:
+            problems.append(label + ": " + str(error))
+            return []
+        parsed[client, group] = rules
+        target_inventory[label] = {"rules": len(rules), "types": dict(sorted(Counter(r.kind for r in rules).items()))}
+        if len({r.matcher() for r in rules}) != len(rules):
+            problems.append(label + ": duplicate match objects (including no-resolve variants)")
+        numeric = sum(r.kind == "DOMAIN-KEYWORD" and bool(re.fullmatch(r"(?:\d{1,3}\.){3}", r.value)) for r in rules)
+        if numeric:
+            problems.append(label + ": numeric IP fragments used as domain keywords: " + str(numeric))
+        if any(r.kind == "DOMAIN-KEYWORD" for r in rules):
+            problems.append(label + ": unreviewed unbounded domain keyword")
+        return rules
+
     for client, extension in CLIENTS.items():
         files = sorted(p for p in (root / client / "rule").glob("*") if p.is_file())
-        expected = {name + extension for name in GROUPS}
+        client_groups = GROUPS + CLIENT_EXTRA_GROUPS.get(client, ())
+        expected = {name + extension for name in client_groups}
         if {p.name for p in files} != expected:
             problems.append(client + ": expected exactly the declared routing categories")
-        for group in GROUPS:
+        for group in client_groups:
             path = root / client / "rule" / (group + extension)
-            label = path.relative_to(root).as_posix()
-            try:
-                rules = read_rules(path, client)
-            except (ValueError, TypeError, OSError, yaml.YAMLError) as error:
-                problems.append(label + ": " + str(error))
-                continue
-            parsed[client, group] = rules
-            inventory[label] = {"rules": len(rules), "types": dict(sorted(Counter(r.kind for r in rules).items()))}
-            if len({r.matcher() for r in rules}) != len(rules):
-                problems.append(label + ": duplicate match objects (including no-resolve variants)")
-            numeric = sum(r.kind == "DOMAIN-KEYWORD" and bool(re.fullmatch(r"(?:\d{1,3}\.){3}", r.value)) for r in rules)
-            if numeric:
-                problems.append(label + ": numeric IP fragments used as domain keywords: " + str(numeric))
-            if any(r.kind == "DOMAIN-KEYWORD" for r in rules):
-                problems.append(label + ": unreviewed unbounded domain keyword")
+            register(path, client, group, inventory)
+        for platform, platform_groups in CLIENT_PLATFORM_GROUPS.get(client, {}).items():
+            directory = root / client / "rule" / platform
+            expected_platform = {name + extension for name in platform_groups}
+            if {p.name for p in directory.glob("*")} != expected_platform:
+                problems.append(client + ": expected exactly the declared " + platform + " rule files")
+            for group in platform_groups:
+                path = directory / (group + extension)
+                rules = register(path, client, platform + "/" + group, platform_inventory)
+                if rules and any(rule.kind != "PROCESS-NAME" for rule in rules):
+                    problems.append(path.relative_to(root).as_posix() + ": expected process-only opt-in rules")
         optional = root / client / "rule/optional"
         if client in {"Loon", "Surge", "Clash"} and not optional.exists():
             problems.append(client + ": missing explicit opt-in Parsec port fallback")
@@ -303,17 +361,8 @@ def audit(root=ROOT):
                                                       "conditions_with_different_resolution_behavior": changed}
     fixture_path = root / "tests/routing-cases.json"
     cases = json.loads(fixture_path.read_text()) if fixture_path.exists() else []
-    assertions = 0
-    for case in cases:
-        for client in case.get("clients", CLIENTS):
-            key = client, case["group"]
-            if key not in parsed:
-                continue
-            sample = dict(case["sample"], client=client)
-            actual = any(matches(rule, sample) for rule in parsed[key])
-            assertions += 1
-            if actual != case["match"]:
-                problems.append(client + ": fixture failed: " + case["name"])
+    assertions, fixture_problems = check_fixtures(cases, parsed)
+    problems.extend(fixture_problems)
     suffixes = {}
     for (client, group), rules in parsed.items():
         if client == "Loon":
@@ -343,9 +392,13 @@ def audit(root=ROOT):
             if covered_here:
                 redundant[group] += 1
     return {"schema": 1, "files": len(inventory), "groups": len(GROUPS),
+            "client_groups": {client: len(GROUPS) + len(CLIENT_EXTRA_GROUPS.get(client, ())) for client in CLIENTS},
             "conditions": sum(v["rules"] for v in inventory.values()),
             "fixture_assertions": assertions, "problems": problems, "inventory": inventory,
             "optional_inventory": optional_inventory,
+            "platform_inventory": platform_inventory,
+            "platform_files": len(platform_inventory),
+            "platform_conditions": sum(v["rules"] for v in platform_inventory.values()),
             "egern_resolution_differences": resolution_differences,
             "remaining_keywords": remaining_keywords,
             "domain_conditions_covered_by_same_group_suffix": dict(sorted(redundant.items())),
@@ -361,7 +414,8 @@ def main():
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    print(f"{report['files']} files / {report['groups']} groups / {report['conditions']} conditions / "
+    print(f"{report['files']} files / {report['groups']} shared groups / {report['conditions']} conditions / "
+          f"{report['platform_files']} platform files / {report['platform_conditions']} platform conditions / "
           f"{report['fixture_assertions']} fixture assertions / {len(report['problems'])} problems")
     for problem in report["problems"][:30]:
         print("FAIL: " + problem)
