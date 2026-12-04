@@ -1,9 +1,9 @@
 {
   "repository": "hhhoratioxu/Proxy",
   "branch": "main",
-  "commit": "6e5444eb7efcd590f46446cc73aceeddd0b00318",
-  "tree": "077fff29d45d871432f3c8164484af996d8be7c7",
-  "checkedAt": "2026-12-03T00:20:52.285Z",
+  "commit": "1d297d67f0d77b64a3f7c6eba3bba1862450fce4",
+  "tree": "eb18ee8e3ad1556f92e1a9381a780bee1ccb0673",
+  "checkedAt": "2026-12-04T02:09:43.937Z",
   "files": [
     {
       "path": "Clash/rule/Adobe.yaml",
@@ -722,8 +722,8 @@
     },
     {
       "path": "Surge/rule/AppleTransfer.list",
-      "sha": "e85028063e3cfccb7a46e14c2548fdb88dcb4744",
-      "size": 848
+      "sha": "47f0315d646160109eb547e65eaf3b7ee635d6a3",
+      "size": 1503
     },
     {
       "path": "Surge/rule/Bilibili.list",
